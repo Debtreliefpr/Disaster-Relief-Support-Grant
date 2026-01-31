@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Disaster Relief Support Grant</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, Helvetica, sans-serif;
+  color:#fff;
+  background:
+    linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.85)),
+    url("https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?auto=format&fit=crop&w=1600&q=80");
+  background-size:cover;
+  background-attachment:fixed;
+}
+
+header{
+  text-align:center;
+  padding:40px 20px;
+}
+
+nav{
+  margin-top:20px;
+}
+
+nav a{
+  color:#9ad1ff;
+  margin:0 10px;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+section{
+  max-width:1000px;
+  margin:40px auto;
+  background:rgba(0,0,0,.7);
+  padding:30px;
+  border-radius:12px;
+}
+
+h1,h2{
+  color:#9ad1ff;
+}
+
+button{
+  padding:12px 20px;
+  background:#1e90ff;
+  color:#fff;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  font-size:16px;
+}
+
+input,select,textarea{
+  width:100%;
+  padding:10px;
+  margin:8px 0 16px;
+  border-radius:6px;
+  border:none;
+}
+
+.small{
+  color:#ccc;
+  font-size:13px;
+}
+
+footer{
+  text-align:center;
+  padding:20px;
+  background:rgba(0,0,0,.6);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Disaster Relief Support Grant</h1>
+  <p>Helping people affected by disasters worldwide</p>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#eligibility">Eligibility</a>
+    <a href="#apply">Apply</a>
+    <a href="#contact">Customer Care</a>
+  </nav>
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2>About This Support</h2>
+  <p>
+    This program is created to assist individuals and families affected by
+    disasters such as floods, fires, earthquakes, storms, conflict, and other emergencies.
+  </p>
+  <p>
+    We support people struggling financially, including people with disabilities
+    and caregivers.
+  </p>
+  <p class="small">🌍 Applications are open worldwide.</p>
+</section>
+
+<!-- ELIGIBILITY -->
+<section id="eligibility">
+  <h2>Who Can Apply</h2>
+  <ul>
+    <li>People affected by any disaster</li>
+    <li>People experiencing financial hardship</li>
+    <li>People with disabilities or special needs</li>
+    <li>Caregivers applying for others</li>
+    <li>Applicants from any country</li>
+  </ul>
+</section>
+
+<!-- APPLICATION -->
+<section id="apply">
+  <h2>Application Form</h2>
+  <p class="small">
+    Complete the form below. Your information will be securely forwarded.
+  </p>
+
+  <form onsubmit="submitForm(); return false;">
+    <label>Full Name</label>
+    <input id="name" required>
+
+    <label>Phone Number</label>
+    <input id="phone" required>
+
+    <label>Country</label>
+    <input id="country" required>
+
+    <label>City / Town</label>
+    <input id="city" required>
+
+    <label>Disaster Type</label>
+    <select id="disaster">
+      <option>Flood</option>
+      <option>Fire</option>
+      <option>Earthquake</option>
+      <option>Storm</option>
+      <option>Conflict</option>
+      <option>Other</option>
+    </select>
+
+    <label>Disability or Special Needs</label>
+    <select id="disability">
+      <option>No</option>
+      <option>Yes</option>
+    </select>
+
+    <label>Describe Your Situation</label>
+    <textarea id="details" required></textarea>
+
+    <button type="submit">Submit Application</button>
+  </form>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2>Customer Care</h2>
+  <p>📞 Phone: <strong>+19294833594</strong></p>
+  <p>📧 Email: <strong>Debtrelieve@outlook.com</strong></p>
+
+  <a href="tel:+19294833594">
+    <button>Call Now</button>
+  </a>
+</section>
+
+<footer>
+  © 2026 Disaster Relief Support Grant
+</footer>
+
+<script>
+function submitForm(){
+  const body = `
+DISASTER RELIEF APPLICATION
+
+Name: ${name.value}
+Phone: ${phone.value}
+Country: ${country.value}
+City: ${city.value}
+Disaster: ${disaster.value}
+Disability: ${disability.value}
+
+Details:
+${details.value}
+`;
+
+  window.location.href =
+    "mailto:Debtrelieve@outlook.com"
+    + "?subject=" + encodeURIComponent("Disaster Relief Application")
+    + "&body=" + encodeURIComponent(body);
+}
+</script>
+
+</body>
+</html>
